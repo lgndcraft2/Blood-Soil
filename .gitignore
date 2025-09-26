@@ -1,0 +1,8 @@
+# Godot 4+ specific ignores
+.godot/
+
+# Godot 3 specific ignores (if you ever use it)
+.import/
+
+# General ignores
+*.translation
