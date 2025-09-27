@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://bssh72f11c17g"]
+
+[ext_resource type="Texture2D" uid="uid://cflh2y3om23xy" path="res://assets/TILESET-VILLAGE-TOP-DOWN/TILESET VILLAGE TOP DOWN/CHURCH - DAY.png" id="1_0t8ny"]
+[ext_resource type="Script" uid="uid://psmbl8l80j68" path="res://scenes/warriorPost.gd" id="1_02p7c"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_02p7c"]
+radius = 65.00769
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_02p7c")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+rotation = -3.1415927
+texture = ExtResource("1_0t8ny")
+
+[node name="DetectionRange" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionRange"]
+position = Vector2(0, -2)
+shape = SubResource("CircleShape2D_02p7c")
+
+[node name="FireRateTimer" type="Timer" parent="."]
+autostart = true

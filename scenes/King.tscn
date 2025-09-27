@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://odqu2khseroa"]
+
+[ext_resource type="Texture2D" uid="uid://h4gktmf5f8d2" path="res://assets/Idle/3.png" id="1_5h1p4"]
+
+[node name="King" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_5h1p4")

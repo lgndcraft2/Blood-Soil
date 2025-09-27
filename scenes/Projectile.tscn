@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://okms68gtl1oo"]
+
+[ext_resource type="Script" uid="uid://bsldyd4tm3esp" path="res://scenes/projectile.gd" id="1_dprbf"]
+[ext_resource type="Texture2D" uid="uid://c2b5fry3wgmtl" path="res://assets/TILESET-VILLAGE-TOP-DOWN/TILESET VILLAGE TOP DOWN/WATER DETAIL 2 - DAY.png" id="2_vihyi"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kdm4f"]
+radius = 7.0
+
+[node name="Projectile" type="Area2D"]
+script = ExtResource("1_dprbf")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_vihyi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_kdm4f")
+
+[connection signal="body_entered" from="." to="." method="on_body_entered"]

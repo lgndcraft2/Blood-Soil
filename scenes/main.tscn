@@ -1,9 +1,11 @@
-[gd_scene load_steps=20 format=4 uid="uid://uch5618s0m3b"]
+[gd_scene load_steps=28 format=4 uid="uid://uch5618s0m3b"]
 
 [ext_resource type="Script" uid="uid://ddj6lwwq2pyp6" path="res://scenes/main.gd" id="1_jyhfs"]
 [ext_resource type="Texture2D" uid="uid://cx6xqfnr0wjio" path="res://assets/Pixel art village complete asset pack DEMO/Pixel art village complete asset pack DEMO/base_tilemap.png" id="1_o5qli"]
 [ext_resource type="Texture2D" uid="uid://d3aen3wsgrmvg" path="res://assets/Pixel art village complete asset pack DEMO/Pixel art village complete asset pack DEMO/houses_1.png" id="2_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://cru7sekmcg8qn" path="res://scenes/Enemy.tscn" id="2_tbgi4"]
 [ext_resource type="Texture2D" uid="uid://41o6045lblas" path="res://assets/Monster_Creatures_Fantasy(Version 1.3)/Goblin/Attack3.png" id="4_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://odqu2khseroa" path="res://scenes/King.tscn" id="6_tefeu"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0wfyh"]
 texture = ExtResource("1_o5qli")
@@ -587,46 +589,82 @@ point_count = 5
 
 [sub_resource type="Curve2D" id="Curve2D_tefeu"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 548, -170, 0, 0, 0, 0, 469, -168, 0, 0, 0, 0, 464, -61, 0, 0, 0, 0, 415, -58, 0, 0, 0, 0, 416, -11)
+"points": PackedVector2Array(0, 0, 0, 0, 548, -170, 0, 0, 0, 0, 493.625, -52.940945, 0, 0, 0, 0, 462.08734, 0.0143585205)
 }
-point_count = 5
+point_count = 3
 
 [sub_resource type="Curve2D" id="Curve2D_o6xl0"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, -82, -235, 0, 0, 0, 0, -78, -6)
+"points": PackedVector2Array(0, 0, 0, 0, -82, -235, 0, 0, 0, 0, -101.99999, 15.000004)
 }
 point_count = 2
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_tipki"]
 radius = 8.0
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_tbgi4"]
+atlas = ExtResource("4_tbgi4")
+region = Rect2(0, 22, 150, 113)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tefeu"]
+atlas = ExtResource("4_tbgi4")
+region = Rect2(150, 22, 150, 113)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o6xl0"]
+atlas = ExtResource("4_tbgi4")
+region = Rect2(300, 22, 150, 113)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tipki"]
+atlas = ExtResource("4_tbgi4")
+region = Rect2(450, 22, 150, 113)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_85g3d"]
 atlas = ExtResource("4_tbgi4")
-region = Rect2(0, 0, 150, 130)
+region = Rect2(600, 22, 150, 113)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_choun"]
 atlas = ExtResource("4_tbgi4")
-region = Rect2(150, 0, 150, 130)
+region = Rect2(750, 22, 150, 113)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ya4ey"]
 atlas = ExtResource("4_tbgi4")
-region = Rect2(1050, 0, 150, 130)
+region = Rect2(900, 22, 150, 113)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_eb6dy"]
 atlas = ExtResource("4_tbgi4")
-region = Rect2(1350, 0, 150, 130)
+region = Rect2(1050, 22, 150, 113)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_trceg"]
 atlas = ExtResource("4_tbgi4")
-region = Rect2(1500, 0, 150, 130)
+region = Rect2(1200, 22, 150, 113)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_a8y0u"]
 atlas = ExtResource("4_tbgi4")
-region = Rect2(1650, 0, 150, 130)
+region = Rect2(1350, 22, 150, 113)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_jkv2x"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_jkv2x"]
+atlas = ExtResource("4_tbgi4")
+region = Rect2(1500, 22, 150, 113)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jbj1t"]
+atlas = ExtResource("4_tbgi4")
+region = Rect2(1650, 22, 150, 113)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_muem4"]
 animations = [{
 "frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tbgi4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tefeu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o6xl0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tipki")
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_85g3d")
 }, {
@@ -644,14 +682,21 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_a8y0u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jkv2x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jbj1t")
 }],
 "loop": true,
 "name": &"default",
-"speed": 8.0
+"speed": 5.0
 }]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_jyhfs")
+enemy_scene = ExtResource("2_tbgi4")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="."]
 position = Vector2(-2, 0)
@@ -667,9 +712,15 @@ rotation = 0.38305902
 curve = SubResource("Curve2D_jyhfs")
 
 [node name="PathRight" type="Path2D" parent="."]
+position = Vector2(-332.24323, 73.98184)
+scale = Vector2(1.6062834, 1.2645991)
 curve = SubResource("Curve2D_tefeu")
 
-[node name="PathCenter" type="Path2D" parent="PathRight"]
+[node name="WaveDelayTimer" type="Timer" parent="."]
+
+[node name="PathCenter" type="Path2D" parent="."]
+position = Vector2(-7.6293945e-06, 60.159996)
+scale = Vector2(1, 1.2559999)
 curve = SubResource("Curve2D_o6xl0")
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="."]
@@ -677,9 +728,12 @@ curve = SubResource("Curve2D_o6xl0")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D"]
 position = Vector2(-747, -401)
 shape = SubResource("CircleShape2D_tipki")
-script = ExtResource("1_jyhfs")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(-596, -217)
-sprite_frames = SubResource("SpriteFrames_jkv2x")
-frame_progress = 0.10612373
+sprite_frames = SubResource("SpriteFrames_muem4")
+
+[node name="SpawnTimer" type="Timer" parent="."]
+
+[node name="King" parent="." instance=ExtResource("6_tefeu")]
+position = Vector2(18, 240)
